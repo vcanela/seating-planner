@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Classroom Seating Planner</title>
-    <meta name="theme-color" content="#3b82f6">
+    <meta name="theme-color" content="#494743">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-title" content="Seating Planner">
 
@@ -15,11 +15,11 @@
             const svg =
                 '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">' +
                   '<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1">' +
-                    '<stop offset="0" stop-color="#4f46e5"/><stop offset="1" stop-color="#3b82f6"/>' +
+                    '<stop offset="0" stop-color="#55524D"/><stop offset="1" stop-color="#3B3936"/>' +
                   '</linearGradient></defs>' +
                   '<rect width="512" height="512" fill="url(#g)"/>' +
-                  '<g transform="translate(106,137) scale(13.6)" fill="#fff">' +
-                    '<rect x="0" y="0" width="22" height="3" rx="1.5"/>' +
+                  '<g transform="translate(106,137) scale(13.6)" fill="#F4DED0">' +
+                    '<rect x="0" y="0" width="22" height="3" rx="1.5" fill="#F28F79"/>' +
                     '<rect x="0" y="6" width="6" height="4.5" rx="1.2"/>' +
                     '<rect x="8" y="6" width="6" height="4.5" rx="1.2"/>' +
                     '<rect x="16" y="6" width="6" height="4.5" rx="1.2"/>' +
@@ -57,8 +57,8 @@
                             name: 'Classroom Seating Planner',
                             short_name: 'Seating Planner',
                             display: 'standalone',
-                            background_color: '#f1f5f9',
-                            theme_color: '#3b82f6',
+                            background_color: '#EFEAE7',
+                            theme_color: '#494743',
                             icons: [
                                 { src: pngs[192], sizes: '192x192', type: 'image/png', purpose: 'any' },
                                 { src: pngs[512], sizes: '512x512', type: 'image/png', purpose: 'any' },
@@ -86,37 +86,37 @@
         * { font-family: 'IBM Plex Sans', system-ui, -apple-system, sans-serif; box-sizing: border-box; }
         .app-title, .board, .seat, .seat *, .group-card, .group-card *, .panel-class-name,
         .print-header, .print-header *, .empty-state h3, .pick-name, .pick-chip { font-family: 'Lora', Georgia, serif; }
-        body { margin: 0; background: #f1f5f9; }
+        body { margin: 0; background: #EFEAE7; }
         #root { width: 100%; min-height: 100vh; display: flex; flex-direction: column; }
 
         ::-webkit-scrollbar { width: 5px; }
         ::-webkit-scrollbar-track { background: transparent; }
-        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 99px; }
+        ::-webkit-scrollbar-thumb { background: #D3C8BF; border-radius: 99px; }
 
         /* ── Top bar ── */
         .top-bar {
             display: flex; align-items: center; gap: 0.5rem;
             padding: 0.6rem 1.2rem;
-            background: #fff; border-bottom: 1px solid #e2e8f0;
+            background: #FFFDFB; border-bottom: 1px solid #E4DCD5;
             flex-wrap: wrap; z-index: 20; position: relative;
         }
         .top-bar .app-title {
-            font-weight: 800; font-size: 0.95rem; color: #1e293b;
+            font-weight: 800; font-size: 0.95rem; color: #3B3936;
             margin-right: 0.5rem; display: flex; align-items: center; gap: 0.45rem;
             flex-shrink: 0;
         }
         .top-bar .app-title .logo {
             width: 1.6rem; height: 1.6rem; border-radius: 6px;
-            background: linear-gradient(135deg, #4f46e5, #3b82f6);
+            background: linear-gradient(135deg, #55524D, #3B3936);
             display: flex; align-items: center; justify-content: center;
-            box-shadow: 0 2px 6px rgba(59,130,246,0.4); flex-shrink: 0;
+            box-shadow: 0 2px 6px rgba(59,57,54,0.35); flex-shrink: 0;
         }
         .tb-select {
-            padding: 0.4rem 0.6rem; border-radius: 8px; border: 1.5px solid #e2e8f0;
-            font-size: 0.82rem; font-weight: 600; color: #334155; background: #fff;
+            padding: 0.4rem 0.6rem; border-radius: 8px; border: 1.5px solid #E4DCD5;
+            font-size: 0.82rem; font-weight: 600; color: #494743; background: #FFFDFB;
             outline: none; cursor: pointer; max-width: 180px;
         }
-        .tb-select:focus { border-color: #3b82f6; }
+        .tb-select:focus { border-color: #B94A33; }
         .tb-btn {
             display: flex; align-items: center; gap: 0.4rem;
             padding: 0.45rem 0.9rem; border-radius: 8px;
@@ -125,28 +125,28 @@
         }
         .tb-btn:active { transform: scale(0.96); }
         .tb-btn-primary {
-            background: linear-gradient(135deg, #4f46e5, #3b82f6);
-            color: #fff; box-shadow: 0 2px 8px rgba(59,130,246,0.35);
+            background: linear-gradient(135deg, #C2553D, #B94A33);
+            color: #FFFDFB; box-shadow: 0 2px 8px rgba(185,74,51,0.35);
         }
-        .tb-btn-primary:hover { box-shadow: 0 3px 12px rgba(59,130,246,0.5); }
+        .tb-btn-primary:hover { box-shadow: 0 3px 12px rgba(185,74,51,0.5); }
         .tb-btn-secondary {
-            background: #f8fafc; border: 1.5px solid #e2e8f0; color: #475569;
+            background: #F7F3F0; border: 1.5px solid #E4DCD5; color: #5E5A55;
         }
-        .tb-btn-secondary:hover { background: #f1f5f9; }
-        .tb-divider { width: 1px; height: 1.5rem; background: #e2e8f0; margin: 0 0.25rem; flex-shrink: 0; }
+        .tb-btn-secondary:hover { background: #EFEAE7; }
+        .tb-divider { width: 1px; height: 1.5rem; background: #E4DCD5; margin: 0 0.25rem; flex-shrink: 0; }
         .tb-spacer { flex: 1; }
 
         .gear-btn {
-            width: 2.2rem; height: 2.2rem; border-radius: 8px; border: 1.5px solid #e2e8f0;
-            background: #f8fafc; display: flex; align-items: center; justify-content: center;
-            cursor: pointer; color: #64748b; transition: all 0.15s; flex-shrink: 0;
+            width: 2.2rem; height: 2.2rem; border-radius: 8px; border: 1.5px solid #E4DCD5;
+            background: #F7F3F0; display: flex; align-items: center; justify-content: center;
+            cursor: pointer; color: #67635E; transition: all 0.15s; flex-shrink: 0;
         }
-        .gear-btn:hover { background: #f1f5f9; color: #334155; }
-        .gear-btn.active { background: #eef2ff; border-color: #818cf8; color: #4f46e5; }
+        .gear-btn:hover { background: #EFEAE7; color: #494743; }
+        .gear-btn.active { background: #C7D9CF; border-color: #7F9F8F; color: #3B3936; }
 
         /* ── Setup panel (slide-out) ── */
         .panel-overlay {
-            position: fixed; inset: 0; background: rgba(15,23,42,0.3);
+            position: fixed; inset: 0; background: rgba(59,57,54,0.3);
             z-index: 30; opacity: 0; pointer-events: none;
             transition: opacity 0.25s ease;
         }
@@ -155,7 +155,7 @@
         /* Light drawer: same palette as the main screen */
         .setup-panel {
             position: fixed; top: 0; left: 0; bottom: 0; width: 390px;
-            background: #fff; border-right: 1px solid #e2e8f0; box-shadow: 4px 0 24px rgba(15,23,42,0.08);
+            background: #FFFDFB; border-right: 1px solid #E4DCD5; box-shadow: 4px 0 24px rgba(59,57,54,0.08);
             z-index: 31; transform: translateX(-100%);
             transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
             display: flex; flex-direction: column; overflow: hidden;
@@ -164,72 +164,72 @@
 
         .panel-header {
             display: flex; flex-direction: column; gap: 0.55rem;
-            padding: 0.85rem 1.2rem 0.8rem; border-bottom: 1px solid #e2e8f0; background: #f8fafc;
+            padding: 0.85rem 1.2rem 0.8rem; border-bottom: 1px solid #E4DCD5; background: #F7F3F0;
             flex-shrink: 0;
         }
         .panel-header-row { display: flex; align-items: center; gap: 0.45rem; }
         .panel-class-name {
-            flex: 1; background: #fff; border: 1.5px solid #e2e8f0;
-            border-radius: 7px; color: #0f172a; font-size: 0.97rem; font-weight: 700;
+            flex: 1; background: #FFFDFB; border: 1.5px solid #E4DCD5;
+            border-radius: 7px; color: #3B3936; font-size: 0.97rem; font-weight: 700;
             padding: 0.3rem 0.55rem; outline: none; min-width: 0; transition: border-color 0.15s, background 0.15s;
         }
-        .panel-class-name:hover { border-color: #cbd5e1; }
-        .panel-class-name:focus { border-color: #3b82f6; box-shadow: 0 0 0 3px rgba(59,130,246,0.15); }
-        .panel-class-name::placeholder { color: #94a3b8; }
+        .panel-class-name:hover { border-color: #D3C8BF; }
+        .panel-class-name:focus { border-color: #B94A33; box-shadow: 0 0 0 3px rgba(185,74,51,0.15); }
+        .panel-class-name::placeholder { color: #8F8983; }
         .panel-cls-btn {
             display: flex; align-items: center; gap: 0.28rem;
             padding: 0.28rem 0.5rem; border-radius: 6px; font-size: 0.7rem; font-weight: 600;
-            border: 1px solid #e2e8f0; background: #fff;
-            color: #475569; cursor: pointer; transition: all 0.15s; white-space: nowrap;
+            border: 1px solid #E4DCD5; background: #FFFDFB;
+            color: #5E5A55; cursor: pointer; transition: all 0.15s; white-space: nowrap;
         }
-        .panel-cls-btn:hover { background: #f1f5f9; color: #0f172a; }
-        .panel-cls-btn.danger { border-color: #fecaca; color: #b91c1c; }
-        .panel-cls-btn.danger:hover { background: #fef2f2; color: #dc2626; border-color: #fca5a5; }
+        .panel-cls-btn:hover { background: #EFEAE7; color: #3B3936; }
+        .panel-cls-btn.danger { border-color: #F1C7BE; color: #922B21; }
+        .panel-cls-btn.danger:hover { background: #FBEDEA; color: #A93226; border-color: #E8A598; }
         .panel-close {
-            width: 2rem; height: 2rem; border-radius: 6px; border: 1px solid #e2e8f0;
-            background: #fff; color: #64748b;
+            width: 2rem; height: 2rem; border-radius: 6px; border: 1px solid #E4DCD5;
+            background: #FFFDFB; color: #67635E;
             display: flex; align-items: center; justify-content: center;
             cursor: pointer; transition: all 0.15s;
         }
-        .panel-close:hover { background: #f1f5f9; color: #0f172a; }
+        .panel-close:hover { background: #EFEAE7; color: #3B3936; }
 
         /* Panel tab nav */
         .panel-tabs {
             display: flex; padding: 0; gap: 0;
-            border-bottom: 1px solid #e2e8f0; flex-shrink: 0;
+            border-bottom: 1px solid #E4DCD5; flex-shrink: 0;
         }
         .panel-tab {
             flex: 1; padding: 0.65rem 0.4rem; font-size: 0.7rem; font-weight: 600;
             text-transform: uppercase; letter-spacing: 0.05em; text-align: center;
-            color: #64748b; border: none; background: none; cursor: pointer;
+            color: #67635E; border: none; background: none; cursor: pointer;
             border-bottom: 2px solid transparent; transition: all 0.15s;
         }
-        .panel-tab:hover { color: #334155; }
-        .panel-tab.active { color: #2563eb; border-bottom-color: #3b82f6; }
+        .panel-tab:hover { color: #494743; }
+        .panel-tab.active { color: #3B3936; border-bottom-color: #B94A33; }
 
         .panel-body { flex: 1; overflow-y: auto; padding: 1.2rem; display: flex; flex-direction: column; }
 
         .panel-footer {
-            flex-shrink: 0; border-top: 1px solid #e2e8f0; background: #f8fafc;
+            flex-shrink: 0; border-top: 1px solid #E4DCD5; background: #F7F3F0;
             padding: 0.6rem 1.2rem; display: flex; gap: 0.5rem; align-items: center;
         }
         .panel-footer-btn {
             flex: 1; display: flex; align-items: center; justify-content: center; gap: 0.3rem;
             padding: 0.38rem 0.4rem; border-radius: 7px; font-size: 0.7rem; font-weight: 600;
-            border: 1px solid #e2e8f0; background: #fff;
-            color: #475569; cursor: pointer; transition: all 0.15s;
+            border: 1px solid #E4DCD5; background: #FFFDFB;
+            color: #5E5A55; cursor: pointer; transition: all 0.15s;
         }
-        .panel-footer-btn:hover { background: #f1f5f9; color: #0f172a; border-color: #cbd5e1; }
+        .panel-footer-btn:hover { background: #EFEAE7; color: #3B3936; border-color: #D3C8BF; }
 
         /* ── Panel form elements ── */
         .field {
-            width: 100%; background: #fff; border: 1.5px solid #e2e8f0;
-            border-radius: 8px; padding: 0.5rem 0.75rem; color: #0f172a; font-size: 0.82rem;
+            width: 100%; background: #FFFDFB; border: 1.5px solid #E4DCD5;
+            border-radius: 8px; padding: 0.5rem 0.75rem; color: #3B3936; font-size: 0.82rem;
             outline: none; transition: border-color 0.15s, box-shadow 0.15s;
         }
-        .field::placeholder { color: #94a3b8; }
-        .field:focus { border-color: #3b82f6; box-shadow: 0 0 0 3px rgba(59,130,246,0.15); }
-        .field option { background: #fff; color: #0f172a; }
+        .field::placeholder { color: #8F8983; }
+        .field:focus { border-color: #B94A33; box-shadow: 0 0 0 3px rgba(185,74,51,0.15); }
+        .field option { background: #FFFDFB; color: #3B3936; }
         textarea.field { resize: none; }
 
         .btn {
@@ -239,60 +239,60 @@
         }
         .btn:active { transform: scale(0.97); }
         .btn:disabled { opacity: 0.45; cursor: not-allowed; }
-        .btn-primary { background: linear-gradient(135deg, #4f46e5, #3b82f6); color: #fff; box-shadow: 0 2px 8px rgba(59,130,246,0.3); }
-        .btn-primary:hover:not(:disabled) { box-shadow: 0 4px 14px rgba(59,130,246,0.45); filter: brightness(1.05); }
-        .btn-secondary { background: #fff; border: 1.5px solid #e2e8f0; color: #334155; }
-        .btn-secondary:hover:not(:disabled) { background: #f8fafc; border-color: #cbd5e1; color: #0f172a; }
-        .btn-danger { background: #fef2f2; border: 1.5px solid #fecaca; color: #b91c1c; }
-        .btn-danger:hover:not(:disabled) { background: #fee2e2; }
+        .btn-primary { background: linear-gradient(135deg, #C2553D, #B94A33); color: #FFFDFB; box-shadow: 0 2px 8px rgba(185,74,51,0.3); }
+        .btn-primary:hover:not(:disabled) { box-shadow: 0 4px 14px rgba(185,74,51,0.45); filter: brightness(1.05); }
+        .btn-secondary { background: #FFFDFB; border: 1.5px solid #E4DCD5; color: #494743; }
+        .btn-secondary:hover:not(:disabled) { background: #F7F3F0; border-color: #D3C8BF; color: #3B3936; }
+        .btn-danger { background: #FBEDEA; border: 1.5px solid #F1C7BE; color: #922B21; }
+        .btn-danger:hover:not(:disabled) { background: #F7DCD6; }
 
         .icon-btn {
             display: flex; align-items: center; justify-content: center;
             width: 2rem; height: 2rem; border-radius: 6px; border: none; cursor: pointer;
             transition: all 0.15s ease; flex-shrink: 0;
-            background: #f1f5f9; color: #64748b;
+            background: #EFEAE7; color: #67635E;
         }
-        .icon-btn:hover { background: #e2e8f0; color: #0f172a; }
-        .icon-btn.danger:hover { background: #fef2f2; color: #dc2626; }
+        .icon-btn:hover { background: #E4DCD5; color: #3B3936; }
+        .icon-btn.danger:hover { background: #FBEDEA; color: #A93226; }
         .icon-btn:active { transform: scale(0.92); }
 
         .field-label {
             display: block; font-size: 0.68rem; font-weight: 700;
-            letter-spacing: 0.08em; text-transform: uppercase; color: #64748b; margin-bottom: 0.35rem;
+            letter-spacing: 0.08em; text-transform: uppercase; color: #67635E; margin-bottom: 0.35rem;
         }
 
-        .divider { height: 1px; background: #e2e8f0; margin: 1rem 0; }
+        .divider { height: 1px; background: #E4DCD5; margin: 1rem 0; }
 
         /* ── Constraint type cards ── */
         .ctype-card {
             flex: 1; padding: 0.6rem 0.5rem; border-radius: 8px;
-            border: 1.5px solid #e2e8f0; background: #fff;
-            cursor: pointer; text-align: center; transition: all 0.15s ease; color: #64748b;
+            border: 1.5px solid #E4DCD5; background: #FFFDFB;
+            cursor: pointer; text-align: center; transition: all 0.15s ease; color: #67635E;
         }
-        .ctype-card:hover { border-color: #cbd5e1; color: #334155; background: #f8fafc; }
-        .ctype-card.active { border-color: #3b82f6; background: #eff6ff; color: #1d4ed8; }
+        .ctype-card:hover { border-color: #D3C8BF; color: #494743; background: #F7F3F0; }
+        .ctype-card.active { border-color: #7F9F8F; background: #E3EDE7; color: #3F6152; }
         .ctype-card .ctype-icon { font-size: 1.2rem; margin-bottom: 0.2rem; }
         .ctype-card .ctype-title { font-size: 0.72rem; font-weight: 700; display: block; }
         .ctype-card .ctype-sub { font-size: 0.62rem; opacity: 0.75; display: block; margin-top: 0.1rem; }
 
         .chip {
             display: flex; justify-content: space-between; align-items: center;
-            font-size: 0.75rem; background: #f8fafc;
-            border: 1px solid #e2e8f0; border-radius: 6px; padding: 0.35rem 0.6rem; color: #334155;
+            font-size: 0.75rem; background: #F7F3F0;
+            border: 1px solid #E4DCD5; border-radius: 6px; padding: 0.35rem 0.6rem; color: #494743;
         }
-        .chip strong { color: #0f172a; }
-        .info-box { background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 8px; padding: 0.65rem 0.85rem; font-size: 0.75rem; color: #1d4ed8; line-height: 1.5; }
-        .import-warning { background: #fffbeb; border: 1px solid #fde68a; border-radius: 8px; padding: 0.65rem 0.85rem; font-size: 0.72rem; color: #92400e; line-height: 1.6; }
+        .chip strong { color: #3B3936; }
+        .info-box { background: #E3EDE7; border: 1px solid #C7D9CF; border-radius: 8px; padding: 0.65rem 0.85rem; font-size: 0.75rem; color: #3F6152; line-height: 1.5; }
+        .import-warning { background: #FBEEE8; border: 1px solid #F2CDBF; border-radius: 8px; padding: 0.65rem 0.85rem; font-size: 0.72rem; color: #8E3B26; line-height: 1.6; }
 
-        .student-row { display: flex; justify-content: space-between; align-items: center; gap: 0.4rem; padding: 0.4rem 0.6rem; border-radius: 6px; font-size: 0.8rem; color: #334155; transition: background 0.12s; }
-        .student-row:hover { background: #f1f5f9; }
+        .student-row { display: flex; justify-content: space-between; align-items: center; gap: 0.4rem; padding: 0.4rem 0.6rem; border-radius: 6px; font-size: 0.8rem; color: #494743; transition: background 0.12s; }
+        .student-row:hover { background: #EFEAE7; }
         .student-row:hover .remove-btn, .student-row:hover .edit-btn { opacity: 1; }
-        .remove-btn { opacity: 0; color: #ef4444; background: none; border: none; cursor: pointer; padding: 2px; display: flex; align-items: center; transition: opacity 0.15s; }
-        .edit-btn { opacity: 0; color: #64748b; background: none; border: none; cursor: pointer; padding: 2px; display: flex; align-items: center; transition: opacity 0.15s; }
-        .edit-btn:hover { color: #2563eb; }
+        .remove-btn { opacity: 0; color: #C0392B; background: none; border: none; cursor: pointer; padding: 2px; display: flex; align-items: center; transition: opacity 0.15s; }
+        .edit-btn { opacity: 0; color: #67635E; background: none; border: none; cursor: pointer; padding: 2px; display: flex; align-items: center; transition: opacity 0.15s; }
+        .edit-btn:hover { color: #494743; }
         .student-name { cursor: text; }
-        .student-edit { flex: 1; min-width: 0; font-size: 0.8rem; padding: 0.15rem 0.4rem; border: 1.5px solid #3b82f6; border-radius: 5px; outline: none; color: #0f172a; box-shadow: 0 0 0 3px rgba(59,130,246,0.15); }
-        .student-row.invalid .student-edit { border-color: #ef4444; box-shadow: 0 0 0 3px rgba(239,68,68,0.15); }
+        .student-edit { flex: 1; min-width: 0; font-size: 0.8rem; padding: 0.15rem 0.4rem; border: 1.5px solid #B94A33; border-radius: 5px; outline: none; color: #3B3936; box-shadow: 0 0 0 3px rgba(185,74,51,0.15); }
+        .student-row.invalid .student-edit { border-color: #C0392B; box-shadow: 0 0 0 3px rgba(192,57,43,0.15); }
 
         /* ── Main grid area ── */
         .grid-area {
@@ -318,33 +318,33 @@
             word-break: normal; overflow-wrap: normal; hyphens: none;
             font-size: clamp(9px, calc(var(--fit, 16) * 1cqi), var(--name-max, 22px));
         }
-        .seat.empty { background: #f1f5f9; border: 1.5px solid #e2e8f0; color: #94a3b8; cursor: pointer; }
-        .seat.empty:hover { background: #e0e7ff; border-color: #a5b4fc; transform: scale(1.04); }
+        .seat.empty { background: #EFEAE7; border: 1.5px solid #E4DCD5; color: #8F8983; cursor: pointer; }
+        .seat.empty:hover { background: #F4DED0; border-color: #E3C3AF; transform: scale(1.04); }
         .seat.selected {
-            background: linear-gradient(135deg, #4f46e5 0%, #3b82f6 100%);
-            border: 1.5px solid transparent; color: #fff;
-            box-shadow: 0 2px 8px rgba(79,70,229,0.35); cursor: pointer;
+            background: linear-gradient(135deg, #C2553D 0%, #B94A33 100%);
+            border: 1.5px solid transparent; color: #FFFDFB;
+            box-shadow: 0 2px 8px rgba(185,74,51,0.35); cursor: pointer;
         }
         .seat.selected:hover { transform: scale(1.04); }
         .seat.assigned {
-            background: linear-gradient(135deg, #fff 0%, #f0f9ff 100%);
-            border: 1.5px solid #bae6fd; color: #0c4a6e;
+            background: #F4DED0;
+            border: 1.5px solid #E3C3AF; color: #494743;
             box-shadow: 0 1px 4px rgba(0,0,0,0.07); cursor: grab;
         }
         .seat.assigned:hover { transform: scale(1.04); box-shadow: 0 4px 12px rgba(0,0,0,0.12); }
         .seat.assigned:active { cursor: grabbing; }
         .seat.not-available { visibility: hidden; }
         .seat.not-available::after { display: none; }
-        .seat.open { background: #e2e8f0; border: 2px dashed #64748b; color: #64748b; }
+        .seat.open { background: #E4DCD5; border: 2px dashed #67635E; color: #67635E; }
         .seat.open::after { display: none; }
-        .seat.drag-over { border-color: #3b82f6 !important; transform: scale(1.08) !important; box-shadow: 0 0 0 3px rgba(59,130,246,0.3) !important; }
+        .seat.drag-over { border-color: #B94A33 !important; transform: scale(1.08) !important; box-shadow: 0 0 0 3px rgba(185,74,51,0.3) !important; }
 
         /* ── Board ── */
         .board {
-            background: linear-gradient(135deg, #1e3a5f, #1e293b);
+            background: linear-gradient(135deg, #55524D, #3B3936);
             border-radius: 10px 10px 4px 4px; height: 52px; width: 100%;
             display: flex; align-items: center; justify-content: center;
-            color: #7dd3fc; font-size: 1rem; font-weight: 800;
+            color: #F4DED0; font-size: 1rem; font-weight: 800;
             letter-spacing: 0.12em; text-transform: uppercase;
             box-shadow: 0 4px 16px rgba(0,0,0,0.15); position: relative; overflow: hidden;
             margin-bottom: 1rem;
@@ -366,7 +366,7 @@
             border: 1.5px solid currentColor; background: rgba(255,255,255,0.7); color: inherit; cursor: pointer;
             transition: background 0.15s;
         }
-        .undo-btn:hover { background: #fff; }
+        .undo-btn:hover { background: #FFFDFB; }
 
         /* Hide the app name on narrow windows so the toolbar stays on one line */
         @media (max-width: 860px) { .app-name { display: none; } }
@@ -389,62 +389,62 @@
 
         /* ── Pick mode ── */
         .pick-wrap { width: 100%; max-width: 1100px; flex: 1; display: flex; flex-direction: column; gap: 1rem; }
-        .pick-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.25rem; padding: 0.75rem 1rem; background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; }
+        .pick-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.25rem; padding: 0.75rem 1rem; background: #FFFDFB; border: 1px solid #E4DCD5; border-radius: 12px; }
         .pick-count { display: flex; align-items: center; gap: 0.6rem; }
         .pick-count .stepper { width: 10rem; }
-        .pick-label { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #64748b; }
-        .pick-norepeat { display: flex; align-items: center; gap: 0.45rem; font-size: 0.82rem; color: #334155; cursor: pointer; }
-        .pick-norepeat input { width: 1rem; height: 1rem; accent-color: #3b82f6; cursor: pointer; }
+        .pick-label { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #67635E; }
+        .pick-norepeat { display: flex; align-items: center; gap: 0.45rem; font-size: 0.82rem; color: #494743; cursor: pointer; }
+        .pick-norepeat input { width: 1rem; height: 1rem; accent-color: #B94A33; cursor: pointer; }
         .pick-status { margin-left: auto; display: flex; align-items: center; gap: 0.75rem; }
-        .pick-pool { font-size: 0.82rem; color: #64748b; font-weight: 600; white-space: nowrap; }
-        .pick-restart { padding: 0.35rem 0.8rem; border-radius: 8px; border: 1.5px solid #e2e8f0; background: #fff; font-size: 0.8rem; font-weight: 600; color: #334155; cursor: pointer; }
-        .pick-restart:hover { background: #f8fafc; border-color: #cbd5e1; }
+        .pick-pool { font-size: 0.82rem; color: #67635E; font-weight: 600; white-space: nowrap; }
+        .pick-restart { padding: 0.35rem 0.8rem; border-radius: 8px; border: 1.5px solid #E4DCD5; background: #FFFDFB; font-size: 0.8rem; font-weight: 600; color: #494743; cursor: pointer; }
+        .pick-restart:hover { background: #F7F3F0; border-color: #D3C8BF; }
         .pick-stage { flex: 1; min-height: 40vh; display: flex; flex-wrap: wrap; align-content: center; justify-content: center; gap: 1.25rem; }
-        .pick-card { position: relative; display: flex; align-items: center; justify-content: center; padding: 1.4rem 2.5rem; min-width: 14rem; background: #fff; border: 2px solid #bae6fd; border-radius: 18px; box-shadow: 0 6px 24px rgba(15,23,42,0.08); }
-        .pick-card.spinning { border-color: #e2e8f0; }
-        .pick-card.spinning .pick-name { color: #94a3b8; }
+        .pick-card { position: relative; display: flex; align-items: center; justify-content: center; padding: 1.4rem 2.5rem; min-width: 14rem; background: #FFFDFB; border: 2px solid #E3C3AF; border-radius: 18px; box-shadow: 0 6px 24px rgba(59,57,54,0.08); }
+        .pick-card.spinning { border-color: #E4DCD5; }
+        .pick-card.spinning .pick-name { color: #8F8983; }
         .pick-card.landed { animation: pickLand 0.35s cubic-bezier(0.34,1.56,0.64,1); }
         @keyframes pickLand { from { transform: scale(0.85); opacity: 0.4; } to { transform: none; opacity: 1; } }
-        .pick-name { font-weight: 700; color: #0c4a6e; line-height: 1.1; text-align: center; }
-        .pick-num { position: absolute; top: 0.45rem; left: 0.75rem; font-size: 0.8rem; font-weight: 700; color: #94a3b8; }
-        .pick-away { position: absolute; bottom: 0.4rem; right: 0.6rem; font-size: 0.68rem; font-weight: 600; color: #94a3b8; background: none; border: 1px solid transparent; border-radius: 6px; padding: 0.1rem 0.45rem; cursor: pointer; opacity: 0.55; transition: all 0.15s; }
+        .pick-name { font-weight: 700; color: #494743; line-height: 1.1; text-align: center; }
+        .pick-num { position: absolute; top: 0.45rem; left: 0.75rem; font-size: 0.8rem; font-weight: 700; color: #8F8983; }
+        .pick-away { position: absolute; bottom: 0.4rem; right: 0.6rem; font-size: 0.68rem; font-weight: 600; color: #8F8983; background: none; border: 1px solid transparent; border-radius: 6px; padding: 0.1rem 0.45rem; cursor: pointer; opacity: 0.55; transition: all 0.15s; }
         .pick-card:hover .pick-away { opacity: 1; }
-        .pick-away:hover { color: #b91c1c; border-color: #fecaca; background: #fef2f2; }
-        .pick-empty { text-align: center; color: #64748b; font-size: 1rem; }
-        .pick-empty h3 { font-family: 'Lora', Georgia, serif; font-size: 1.5rem; color: #334155; margin: 0 0 0.9rem; }
-        .pick-empty button { padding: 0.55rem 1.3rem; border-radius: 10px; border: none; font-weight: 600; font-size: 0.9rem; color: #fff; background: linear-gradient(135deg,#4f46e5,#3b82f6); cursor: pointer; }
-        .pick-note { text-align: center; font-size: 0.85rem; color: #92400e; margin: 0; }
-        .pick-meta { display: flex; flex-wrap: wrap; gap: 1rem 2rem; padding: 0.75rem 1rem; background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; }
-        .pick-meta-label { display: block; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #64748b; margin-bottom: 0.35rem; }
+        .pick-away:hover { color: #922B21; border-color: #F1C7BE; background: #FBEDEA; }
+        .pick-empty { text-align: center; color: #67635E; font-size: 1rem; }
+        .pick-empty h3 { font-family: 'Lora', Georgia, serif; font-size: 1.5rem; color: #494743; margin: 0 0 0.9rem; }
+        .pick-empty button { padding: 0.55rem 1.3rem; border-radius: 10px; border: none; font-weight: 600; font-size: 0.9rem; color: #FFFDFB; background: linear-gradient(135deg,#C2553D,#B94A33); cursor: pointer; }
+        .pick-note { text-align: center; font-size: 0.85rem; color: #8E3B26; margin: 0; }
+        .pick-meta { display: flex; flex-wrap: wrap; gap: 1rem 2rem; padding: 0.75rem 1rem; background: #FFFDFB; border: 1px solid #E4DCD5; border-radius: 12px; }
+        .pick-meta-label { display: block; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #67635E; margin-bottom: 0.35rem; }
         .pick-chips { display: flex; flex-wrap: wrap; gap: 0.35rem; }
-        .pick-chip { display: inline-flex; align-items: center; gap: 0.3rem; font-size: 0.85rem; padding: 0.2rem 0.65rem; border-radius: 99px; background: #f1f5f9; color: #334155; }
-        .pick-chip.away { background: #fffbeb; color: #92400e; }
+        .pick-chip { display: inline-flex; align-items: center; gap: 0.3rem; font-size: 0.85rem; padding: 0.2rem 0.65rem; border-radius: 99px; background: #EFEAE7; color: #494743; }
+        .pick-chip.away { background: #FBEEE8; color: #8E3B26; }
         .pick-chip button { border: none; background: none; color: inherit; cursor: pointer; font-weight: 700; padding: 0; line-height: 1; font-size: 0.95rem; }
         body.presenting .pick-controls, body.presenting .pick-meta { display: none !important; }
         body.presenting .pick-wrap { max-width: none; padding-bottom: 3.5rem; }   /* keeps messages clear of the floating Pick button */
         .present-picks { position: fixed; bottom: 1rem; left: 50%; transform: translateX(-50%); z-index: 50; display: flex; gap: 0.5rem; }
         .present-pick {
-            padding: 0.55rem 1.4rem; border-radius: 99px; border: 1px solid #cbd5e1;
-            background: rgba(255,255,255,0.9); color: #334155; font-weight: 600; font-size: 0.85rem;
+            padding: 0.55rem 1.4rem; border-radius: 99px; border: 1px solid #D3C8BF;
+            background: rgba(255,255,255,0.9); color: #494743; font-weight: 600; font-size: 0.85rem;
             cursor: pointer; opacity: 0.4; transition: opacity 0.2s;
         }
         .present-pick:hover { opacity: 1; }
 
         /* ── Errand picks ── */
-        .pick-errand { display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.45rem 0.85rem; border-radius: 8px; border: 1.5px solid #fde68a; background: #fffbeb; color: #92400e; font-weight: 600; font-size: 0.8rem; cursor: pointer; transition: all 0.15s; }
-        .pick-errand:hover:not(:disabled) { background: #fef3c7; border-color: #fcd34d; }
+        .pick-errand { display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.45rem 0.85rem; border-radius: 8px; border: 1.5px solid #F2CDBF; background: #FBEEE8; color: #8E3B26; font-weight: 600; font-size: 0.8rem; cursor: pointer; transition: all 0.15s; }
+        .pick-errand:hover:not(:disabled) { background: #F8E2D9; border-color: #EBB7A6; }
         .pick-errand:disabled { opacity: 0.45; cursor: not-allowed; }
-        .pick-tag { position: absolute; top: 0.45rem; right: 0.75rem; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; color: #b45309; }
-        .errand-btn { opacity: 0; color: #64748b; background: none; border: none; cursor: pointer; padding: 2px; display: flex; align-items: center; transition: opacity 0.15s; }
+        .pick-tag { position: absolute; top: 0.45rem; right: 0.75rem; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; color: #A4462F; }
+        .errand-btn { opacity: 0; color: #67635E; background: none; border: none; cursor: pointer; padding: 2px; display: flex; align-items: center; transition: opacity 0.15s; }
         .student-row:hover .errand-btn { opacity: 1; }
-        .errand-btn:hover { color: #b45309; }
-        .errand-btn.on { color: #b45309; }
-        .no-errand-pill { flex-shrink: 0; font-size: 0.62rem; font-weight: 700; padding: 0.05rem 0.45rem; border-radius: 99px; background: #fffbeb; color: #92400e; border: 1px solid #fde68a; white-space: nowrap; }
+        .errand-btn:hover { color: #A4462F; }
+        .errand-btn.on { color: #A4462F; }
+        .no-errand-pill { flex-shrink: 0; font-size: 0.62rem; font-weight: 700; padding: 0.05rem 0.45rem; border-radius: 99px; background: #FBEEE8; color: #8E3B26; border: 1px solid #F2CDBF; white-space: nowrap; }
         .present-exit {
             position: fixed; top: 0.75rem; right: 0.75rem; z-index: 50;
             display: flex; align-items: center; gap: 0.35rem;
-            padding: 0.4rem 0.8rem; border-radius: 8px; border: 1px solid #cbd5e1;
-            background: rgba(255,255,255,0.9); color: #334155; font-size: 0.78rem; font-weight: 600;
+            padding: 0.4rem 0.8rem; border-radius: 8px; border: 1px solid #D3C8BF;
+            background: rgba(255,255,255,0.9); color: #494743; font-size: 0.78rem; font-weight: 600;
             cursor: pointer; opacity: 0.35; transition: opacity 0.2s;
         }
         .present-exit:hover { opacity: 1; }
@@ -452,10 +452,10 @@
         /* ── Backup reminder above the export buttons ── */
         .backup-note {
             display: flex; align-items: center; gap: 0.4rem; flex-shrink: 0;
-            padding: 0.45rem 1.2rem; font-size: 0.7rem; color: #64748b;
-            background: #f8fafc; border-top: 1px solid #e2e8f0;
+            padding: 0.45rem 1.2rem; font-size: 0.7rem; color: #67635E;
+            background: #F7F3F0; border-top: 1px solid #E4DCD5;
         }
-        .backup-note.stale { color: #92400e; background: #fffbeb; border-top-color: #fde68a; }
+        .backup-note.stale { color: #8E3B26; background: #FBEEE8; border-top-color: #F2CDBF; }
         .backup-note + .panel-footer { border-top: none; }
 
         /* Rule-type icons */
@@ -464,71 +464,71 @@
 
         /* ── Empty state ── */
         .empty-state {
-            text-align: center; color: #94a3b8; padding: 3rem 1rem;
+            text-align: center; color: #8F8983; padding: 3rem 1rem;
         }
-        .empty-state h3 { font-size: 1.1rem; font-weight: 700; color: #64748b; margin-bottom: 0.5rem; }
+        .empty-state h3 { font-size: 1.1rem; font-weight: 700; color: #67635E; margin-bottom: 0.5rem; }
         .empty-state p { font-size: 0.85rem; margin-bottom: 1.5rem; line-height: 1.6; }
         .empty-state button {
             display: inline-flex; align-items: center; gap: 0.4rem;
             padding: 0.6rem 1.2rem; border-radius: 8px;
             font-size: 0.85rem; font-weight: 600; border: none; cursor: pointer;
-            background: linear-gradient(135deg, #4f46e5, #3b82f6); color: #fff;
-            box-shadow: 0 2px 8px rgba(59,130,246,0.35); transition: all 0.15s;
+            background: linear-gradient(135deg, #C2553D, #B94A33); color: #FFFDFB;
+            box-shadow: 0 2px 8px rgba(185,74,51,0.35); transition: all 0.15s;
         }
-        .empty-state button:hover { box-shadow: 0 4px 14px rgba(59,130,246,0.55); }
+        .empty-state button:hover { box-shadow: 0 4px 14px rgba(185,74,51,0.55); }
 
         /* ── Mode toggle ── */
-        .mode-toggle { display: inline-flex; background: #f1f5f9; border: 1px solid #e2e8f0; border-radius: 8px; padding: 2px; gap: 2px; flex-shrink: 0; }
-        .mode-toggle button { padding: 0.32rem 0.75rem; border: none; background: none; border-radius: 6px; font-size: 0.8rem; font-weight: 700; color: #64748b; cursor: pointer; transition: all 0.15s; }
-        .mode-toggle button.active { background: #fff; color: #3b82f6; box-shadow: 0 1px 3px rgba(0,0,0,0.12); }
+        .mode-toggle { display: inline-flex; background: #EFEAE7; border: 1px solid #E4DCD5; border-radius: 8px; padding: 2px; gap: 2px; flex-shrink: 0; }
+        .mode-toggle button { padding: 0.32rem 0.75rem; border: none; background: none; border-radius: 6px; font-size: 0.8rem; font-weight: 700; color: #67635E; cursor: pointer; transition: all 0.15s; }
+        .mode-toggle button.active { background: #C7D9CF; color: #3B3936; box-shadow: 0 1px 2px rgba(59,57,54,0.12); }
 
         /* ── Group cards ── */
         .groups-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 1rem; width: 100%; }
-        .group-card { border: 1.5px solid #e2e8f0; border-radius: 12px; background: #fff; overflow: hidden; box-shadow: 0 1px 3px rgba(0,0,0,0.05); }
-        .group-card-header { display: flex; align-items: center; justify-content: space-between; padding: 0.6rem 0.9rem; font-weight: 700; color: #fff; font-size: 0.95rem; }
+        .group-card { border: 1.5px solid #E4DCD5; border-radius: 12px; background: #FFFDFB; overflow: hidden; box-shadow: 0 1px 3px rgba(0,0,0,0.05); }
+        .group-card-header { display: flex; align-items: center; justify-content: space-between; padding: 0.6rem 0.9rem; font-weight: 700; color: #FFFDFB; font-size: 0.95rem; }
         .group-count { font-size: 0.7rem; background: rgba(255,255,255,0.25); border-radius: 99px; padding: 0.05rem 0.5rem; font-weight: 700; flex-shrink: 0; margin-left: 0.5rem; }
         .group-name-input {
             flex: 1; min-width: 0; background: transparent; border: none;
             border-bottom: 1px dashed transparent; border-radius: 3px;
-            font-family: inherit; font-size: 0.95rem; font-weight: 700; color: #fff;
+            font-family: inherit; font-size: 0.95rem; font-weight: 700; color: #FFFDFB;
             padding: 0.05rem 0.2rem; outline: none; transition: all 0.15s;
         }
-        .group-name-input::placeholder { color: #fff; opacity: 1; }
+        .group-name-input::placeholder { color: #FFFDFB; opacity: 1; }
         .group-name-input:hover { border-bottom-color: rgba(255,255,255,0.55); }
-        .group-name-input:focus { border-bottom-color: #fff; background: rgba(255,255,255,0.16); }
+        .group-name-input:focus { border-bottom-color: #FFFDFB; background: rgba(255,255,255,0.16); }
         .group-members { padding: 0.5rem; display: flex; flex-direction: column; gap: 0.3rem; min-height: 2.5rem; }
-        .group-member { padding: 0.4rem 0.6rem; border-radius: 7px; background: #f8fafc; font-size: 0.9rem; font-weight: 600; color: #1e293b; text-align: center; word-break: break-word; cursor: grab; transition: background 0.12s, transform 0.12s; }
-        .group-member:hover { background: #eef2f7; }
+        .group-member { padding: 0.4rem 0.6rem; border-radius: 7px; background: #F7F3F0; font-size: 0.9rem; font-weight: 600; color: #3B3936; text-align: center; word-break: break-word; cursor: grab; transition: background 0.12s, transform 0.12s; }
+        .group-member:hover { background: #EFE7E1; }
         .group-member:active { cursor: grabbing; }
-        .group-card.drag-over { border-color: #3b82f6; box-shadow: 0 0 0 3px rgba(59,130,246,0.3); }
+        .group-card.drag-over { border-color: #B94A33; box-shadow: 0 0 0 3px rgba(185,74,51,0.3); }
 
         /* ── Stepper ── */
         .stepper { display: flex; align-items: stretch; gap: 0.4rem; }
-        .stepper-btn { width: 2.6rem; height: 2.6rem; flex-shrink: 0; border-radius: 8px; border: 1.5px solid #e2e8f0; background: #fff; color: #334155; font-size: 1.4rem; font-weight: 600; line-height: 1; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: all 0.12s; }
-        .stepper-btn:hover:not(:disabled) { background: #eff6ff; border-color: #3b82f6; color: #1d4ed8; }
+        .stepper-btn { width: 2.6rem; height: 2.6rem; flex-shrink: 0; border-radius: 8px; border: 1.5px solid #E4DCD5; background: #FFFDFB; color: #494743; font-size: 1.4rem; font-weight: 600; line-height: 1; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: all 0.12s; }
+        .stepper-btn:hover:not(:disabled) { background: #E3EDE7; border-color: #7F9F8F; color: #3F6152; }
         .stepper-btn:active:not(:disabled) { transform: scale(0.93); }
         .stepper-btn:disabled { opacity: 0.35; cursor: not-allowed; }
-        .stepper-input { flex: 1; min-width: 0; text-align: center; background: #fff; border: 1.5px solid #e2e8f0; border-radius: 8px; color: #0f172a; font-size: 1.1rem; font-weight: 700; outline: none; transition: border-color 0.15s, box-shadow 0.15s; }
-        .stepper-input:focus { border-color: #3b82f6; box-shadow: 0 0 0 3px rgba(59,130,246,0.15); }
+        .stepper-input { flex: 1; min-width: 0; text-align: center; background: #FFFDFB; border: 1.5px solid #E4DCD5; border-radius: 8px; color: #3B3936; font-size: 1.1rem; font-weight: 700; outline: none; transition: border-color 0.15s, box-shadow 0.15s; }
+        .stepper-input:focus { border-color: #B94A33; box-shadow: 0 0 0 3px rgba(185,74,51,0.15); }
 
         /* ── Grouping-mode segmented control ── */
         .gseg { display: flex; gap: 0.4rem; }
-        .gseg button { flex: 1; padding: 0.45rem 0.4rem; border-radius: 8px; font-size: 0.74rem; font-weight: 700; border: 1.5px solid #e2e8f0; background: #fff; color: #64748b; cursor: pointer; transition: all 0.15s; }
-        .gseg button.active { border-color: #3b82f6; background: #eff6ff; color: #1d4ed8; }
+        .gseg button { flex: 1; padding: 0.45rem 0.4rem; border-radius: 8px; font-size: 0.74rem; font-weight: 700; border: 1.5px solid #E4DCD5; background: #FFFDFB; color: #67635E; cursor: pointer; transition: all 0.15s; }
+        .gseg button.active { border-color: #7F9F8F; background: #E3EDE7; color: #3F6152; }
 
         /* ── Inherit-from-seating toggle ── */
         .inherit-row {
             display: flex; align-items: flex-start; gap: 0.6rem; cursor: pointer;
             padding: 0.6rem 0.75rem; border-radius: 8px;
-            border: 1.5px solid #e2e8f0; background: #fff;
+            border: 1.5px solid #E4DCD5; background: #FFFDFB;
             transition: all 0.15s;
         }
-        .inherit-row:hover { background: #f8fafc; }
-        .inherit-row.on { border-color: #93c5fd; background: #eff6ff; }
-        .inherit-row input { margin: 0.15rem 0 0; width: 1rem; height: 1rem; accent-color: #3b82f6; cursor: pointer; flex-shrink: 0; }
-        .inherit-row .it { font-size: 0.78rem; font-weight: 700; color: #334155; display: block; }
-        .inherit-row.on .it { color: #1d4ed8; }
-        .inherit-row .is { font-size: 0.67rem; color: #64748b; display: block; margin-top: 0.1rem; line-height: 1.45; }
+        .inherit-row:hover { background: #F7F3F0; }
+        .inherit-row.on { border-color: #7F9F8F; background: #E3EDE7; }
+        .inherit-row input { margin: 0.15rem 0 0; width: 1rem; height: 1rem; accent-color: #B94A33; cursor: pointer; flex-shrink: 0; }
+        .inherit-row .it { font-size: 0.78rem; font-weight: 700; color: #494743; display: block; }
+        .inherit-row.on .it { color: #3F6152; }
+        .inherit-row .is { font-size: 0.67rem; color: #67635E; display: block; margin-top: 0.1rem; line-height: 1.45; }
         .chip.inherited { border-style: dashed; opacity: 0.9; }
 
         /* ── Print ── */
@@ -543,17 +543,17 @@
             .grid-area { padding: 0.5rem; margin-left: 0 !important; }
             .seat-wrap { width: 100% !important; }
             .seating-grid { grid-template-columns: repeat(var(--cols), minmax(0, 1fr)) !important; }
-            .seat { border: 1.5px solid #999 !important; background: #f9fafb !important; color: #000 !important; box-shadow: none !important; }
+            .seat { border: 1.5px solid #999 !important; background: #FBF8F6 !important; color: #000 !important; box-shadow: none !important; }
             .seat::after { display: none; }
-            .seat.assigned { background: #e0f2fe !important; }
+            .seat.assigned { background: #F4DED0 !important; }
             .seat.not-available { opacity: 0 !important; }
             .board { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
             .print-header { justify-content: space-between; align-items: baseline; margin-bottom: 0.4rem; font-family: 'Lora', Georgia, serif; }
-            .print-class-name { font-size: 1.05rem; font-weight: 700; color: #0f172a; }
-            .print-date { font-size: 0.78rem; color: #475569; }
+            .print-class-name { font-size: 1.05rem; font-weight: 700; color: #3B3936; }
+            .print-date { font-size: 0.78rem; color: #5E5A55; }
             .group-card { box-shadow: none !important; break-inside: avoid; }
             .group-card-header, .group-member { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
-            .group-name-print { font-size: 0.95rem; font-weight: 700; color: #fff; }
+            .group-name-print { font-size: 0.95rem; font-weight: 700; color: #FFFDFB; }
         }
 
         @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
@@ -719,7 +719,7 @@
         const SEAT_GAP = 8, SEAT_ASPECT = 1.25;
 
         // ── Group header colours (cycled per group) ──
-        const GROUP_COLORS=[['#4f46e5','#3b82f6'],['#0891b2','#06b6d4'],['#7c3aed','#a855f7'],['#db2777','#ec4899'],['#ea580c','#f59e0b'],['#16a34a','#22c55e'],['#0d9488','#14b8a6'],['#dc2626','#ef4444'],['#2563eb','#60a5fa'],['#9333ea','#c084fc']];
+        const GROUP_COLORS=[['#C2553D','#B94A33'],['#5A7B6C','#4F6E60'],['#55677A','#4A5A6A'],['#A85A70','#9C4D63'],['#6B6E38','#5F6230'],['#986546','#8C5A3C'],['#4A787D','#3F6B70'],['#7A5570','#6E4A63'],['#97701F','#8A6418'],['#55524D','#494743']];
 
         // ── Numeric stepper with big −/+ buttons and free typing ──
         const Stepper = ({value,onChange,min,max}) => {
@@ -1144,8 +1144,8 @@
                     <div className="top-bar no-print">
                         <div className="app-title">
                             <div className="logo">
-                                <svg width="15" height="13" viewBox="0 0 22 18" fill="white">
-                                    <rect x="0" y="0" width="22" height="3" rx="1.5"/>
+                                <svg width="15" height="13" viewBox="0 0 22 18" fill="#F4DED0">
+                                    <rect x="0" y="0" width="22" height="3" rx="1.5" fill="#F28F79"/>
                                     <rect x="0" y="6" width="6" height="4.5" rx="1.2"/>
                                     <rect x="8" y="6" width="6" height="4.5" rx="1.2"/>
                                     <rect x="16" y="6" width="6" height="4.5" rx="1.2"/>
@@ -1179,7 +1179,7 @@
                             </button>
                         ) : mode==='groups' ? (
                             <button className="tb-btn tb-btn-primary" onClick={shuffleGroups} disabled={students.length<2}>
-                                <IShuffle/> {hasGroups ? <>Reshuffle<span className="tb-label-opt"> Groups</span></> : 'Form Groups'}
+                                <IShuffle/> {hasGroups ? <>Reshuffle<span className="tb-label-opt">Groups</span></> : 'Form Groups'}
                             </button>
                         ) : (
                             <button className="tb-btn tb-btn-primary" onClick={generate} disabled={!isReady}>
@@ -1196,7 +1196,7 @@
 
                         <div className="tb-spacer"/>
 
-                        {errorMsg && <span style={{fontSize:'0.75rem',color:'#ef4444',fontWeight:600}}>{errorMsg}</span>}
+                        {errorMsg && <span style={{fontSize:'0.75rem',color:'#C0392B',fontWeight:600}}>{errorMsg}</span>}
 
                         <button className={`gear-btn ${panelOpen?'active':''}`} onClick={()=>{setPanelOpen(p=>!p);setEditing(false);}} title="Setup">
                             <IGear/>
@@ -1209,9 +1209,9 @@
                         const canUndo = undoSnap && mode!=='pick' && ((mode==='groups')===(undoSnap.kind==='groups'));
                         let m = null;
                         if (mode!=='groups' && reshuffleSim !== null)
-                            m = reshuffleSim>=65?{t:`${reshuffleSim}% of seats changed`,c:'#166534',bg:'#f0fdf4'}:reshuffleSim>=35?{t:`${reshuffleSim}% changed — moderate variation`,c:'#92400e',bg:'#fffbeb'}:{t:`${reshuffleSim}% changed — constraints limit variation`,c:'#b91c1c',bg:'#fef2f2'};
+                            m = reshuffleSim>=65?{t:`${reshuffleSim}% of seats changed`,c:'#3F6152',bg:'#E6EFEA'}:reshuffleSim>=35?{t:`${reshuffleSim}% changed — moderate variation`,c:'#8E3B26',bg:'#FBEEE8'}:{t:`${reshuffleSim}% changed — constraints limit variation`,c:'#922B21',bg:'#FBEDEA'};
                         else if (canUndo)
-                            m = {t: mode==='groups'?'Groups reshuffled':'Seats reshuffled', c:'#1e40af', bg:'#eff6ff'};
+                            m = {t: mode==='groups'?'Groups reshuffled':'Seats reshuffled', c:'#3F6152', bg:'#E3EDE7'};
                         if (!m) return null;
                         return <div className="reshuffle-banner no-print" style={{background:m.bg,color:m.c}}>
                             <span>{m.t}</span>
@@ -1265,7 +1265,7 @@
                                     <button className="btn btn-danger" onClick={()=>{if(window.confirm('Clear all seats?')){setSeats(new Set());setPlan(new Map());}}}>
                                         <ITrash/> Clear Grid
                                     </button>
-                                    <p style={{fontSize:'0.72rem',color:'#64748b',textAlign:'center'}}>{seats.size} seat{seats.size!==1?'s':''} selected</p>
+                                    <p style={{fontSize:'0.72rem',color:'#67635E',textAlign:'center'}}>{seats.size} seat{seats.size!==1?'s':''} selected</p>
                                 </div>
                             )}
 
@@ -1281,7 +1281,7 @@
                                     </div>
                                     <div className="flex-1 overflow-y-auto rounded-lg border border-slate-200 bg-slate-50" style={{minHeight:'80px'}}>
                                         {students.length===0
-                                            ?<p className="text-center py-5 italic" style={{color:'#64748b',fontSize:'0.8rem'}}>No students yet.</p>
+                                            ?<p className="text-center py-5 italic" style={{color:'#67635E',fontSize:'0.8rem'}}>No students yet.</p>
                                             :students.map(s=>(
                                                 <div key={s.id} className={`student-row group ${editStu?.id===s.id&&editStu.invalid?'invalid':''}`}>
                                                     {editStu?.id===s.id ? (
@@ -1307,12 +1307,12 @@
                                             ))
                                         }
                                     </div>
-                                    <div className="flex justify-between text-xs px-1" style={{color:'#64748b'}}>
+                                    <div className="flex justify-between text-xs px-1" style={{color:'#67635E'}}>
                                         <span>{students.length} student{students.length!==1?'s':''}</span>
                                         <span>{seats.size} seat{seats.size!==1?'s':''}</span>
                                     </div>
                                     {noErrands.filter(n=>pickNames.includes(n)).length>0&&(()=>{const k=noErrands.filter(n=>pickNames.includes(n)).length;return(
-                                        <p style={{fontSize:'0.68rem',color:'#92400e',padding:'0 0.25rem',margin:0}}>{k} student{k!==1?'s':''} won't be picked for errands. This is only shown here, never on the main screen.</p>);})()}
+                                        <p style={{fontSize:'0.68rem',color:'#8E3B26',padding:'0 0.25rem',margin:0}}>{k} student{k!==1?'s':''} won't be picked for errands. This is only shown here, never on the main screen.</p>);})()}
                                     {students.length>0&&<button className="btn btn-danger" onClick={()=>{if(window.confirm('Remove all students?')){setStudents([]);setCons([]);setNoErrands([]);}}}><ITrash/> Clear All</button>}
                                 </div>
                             )}
@@ -1352,11 +1352,11 @@
                                     {students.length>0&&constraints.length>0&&(()=>{
                                         const con=new Set(constraints.flatMap(c=>c.type==='separate'?[c.student1,c.student2]:[c.student1]));
                                         const r=con.size/students.length,pct=Math.round(r*100);
-                                        const b=r<0.35?{l:'Good variation',c:'#22c55e',t:'rgba(34,197,94,0.15)'}:r<0.65?{l:'Moderate',c:'#eab308',t:'rgba(234,179,8,0.15)'}:{l:'Limited',c:'#ef4444',t:'rgba(239,68,68,0.15)'};
-                                        return(<div style={{background:'#f8fafc',border:'1px solid #e2e8f0',borderRadius:'8px',padding:'0.6rem 0.8rem'}}>
-                                            <div style={{display:'flex',justifyContent:'space-between',fontSize:'0.68rem',marginBottom:'0.35rem'}}><span style={{fontWeight:700,textTransform:'uppercase',letterSpacing:'0.07em',color:'#64748b'}}>Flexibility</span><span style={{fontWeight:600,color:b.c}}>{b.l}</span></div>
+                                        const b=r<0.35?{l:'Good variation',c:'#6B9080',t:'rgba(107,144,128,0.15)'}:r<0.65?{l:'Moderate',c:'#C99A3B',t:'rgba(201,154,59,0.15)'}:{l:'Limited',c:'#C0392B',t:'rgba(192,57,43,0.15)'};
+                                        return(<div style={{background:'#F7F3F0',border:'1px solid #E4DCD5',borderRadius:'8px',padding:'0.6rem 0.8rem'}}>
+                                            <div style={{display:'flex',justifyContent:'space-between',fontSize:'0.68rem',marginBottom:'0.35rem'}}><span style={{fontWeight:700,textTransform:'uppercase',letterSpacing:'0.07em',color:'#67635E'}}>Flexibility</span><span style={{fontWeight:600,color:b.c}}>{b.l}</span></div>
                                             <div style={{height:'4px',borderRadius:'99px',background:b.t,overflow:'hidden'}}><div style={{height:'100%',width:`${pct}%`,background:b.c,borderRadius:'99px',transition:'width 0.4s ease'}}/></div>
-                                            <p style={{fontSize:'0.65rem',color:'#475569',marginTop:'0.3rem'}}>{con.size} of {students.length} constrained ({pct}%)</p>
+                                            <p style={{fontSize:'0.65rem',color:'#5E5A55',marginTop:'0.3rem'}}>{con.size} of {students.length} constrained ({pct}%)</p>
                                         </div>);
                                     })()}
 
@@ -1365,15 +1365,15 @@
                                         <div className="space-y-2">
                                             <div className="flex items-center justify-between">
                                                 <label className="field-label mb-0">Active</label>
-                                                <button onClick={()=>setHideC(h=>!h)} className="flex items-center gap-1 text-xs px-2 py-1 rounded-md transition-all" style={{background:hideC?'#fffbeb':'#fff',border:hideC?'1px solid #fde68a':'1px solid #e2e8f0',color:hideC?'#92400e':'#64748b'}}>
+                                                <button onClick={()=>setHideC(h=>!h)} className="flex items-center gap-1 text-xs px-2 py-1 rounded-md transition-all" style={{background:hideC?'#FBEEE8':'#FFFDFB',border:hideC?'1px solid #F2CDBF':'1px solid #E4DCD5',color:hideC?'#8E3B26':'#67635E'}}>
                                                     {hideC?<><IEye/> Reveal</>:<><IEyeOff/> Hide</>}
                                                 </button>
                                             </div>
-                                            {hideC?<div className="chip justify-center" style={{borderColor:'#fde68a',background:'#fffbeb',color:'#92400e'}}><span className="text-xs">Constraints are set</span></div>:(
+                                            {hideC?<div className="chip justify-center" style={{borderColor:'#F2CDBF',background:'#FBEEE8',color:'#8E3B26'}}><span className="text-xs">Constraints are set</span></div>:(
                                                 <>
-                                                    {constraints.some(c=>c.type==='front')&&<div className="space-y-1"><p className="text-xs font-semibold uppercase tracking-wider px-1" style={{color:'#475569'}}><span className="rule-head"><IFront size={12}/> Front</span></p>{constraints.filter(c=>c.type==='front').map(c=><div key={c.id} className="chip"><strong>{c.student1}</strong><button onClick={()=>setCons(constraints.filter(x=>x.id!==c.id))} style={{color:'#f87171',fontWeight:700,marginLeft:'0.5rem',fontSize:'1rem',lineHeight:1,border:'none',background:'none',cursor:'pointer'}}>×</button></div>)}</div>}
-                                                    {constraints.some(c=>c.type==='separate')&&<div className="space-y-1"><p className="text-xs font-semibold uppercase tracking-wider px-1" style={{color:'#475569'}}><span className="rule-head"><IApart size={12}/> Separated</span></p>{constraints.filter(c=>c.type==='separate').map(c=><div key={c.id} className="chip"><span><strong>{c.student1}</strong><span style={{color:'#64748b',margin:'0 0.25rem'}}>+</span><strong>{c.student2}</strong></span><button onClick={()=>setCons(constraints.filter(x=>x.id!==c.id))} style={{color:'#f87171',fontWeight:700,marginLeft:'0.5rem',fontSize:'1rem',lineHeight:1,border:'none',background:'none',cursor:'pointer'}}>×</button></div>)}</div>}
-                                                    {constraints.some(c=>c.type==='fixed')&&<div className="space-y-1"><p className="text-xs font-semibold uppercase tracking-wider px-1" style={{color:'#475569'}}><span className="rule-head"><IPin size={12}/> Fixed seat</span></p>{constraints.filter(c=>c.type==='fixed').map(c=>{const[r,cc]=(c.seat||'').split('-').map(Number);return <div key={c.id} className="chip"><span><strong>{c.student1}</strong><span style={{color:'#64748b',margin:'0 0.25rem'}}>→</span>{isNaN(r)?'—':`Row ${r+1}, Seat ${cc+1}`}</span><button onClick={()=>setCons(constraints.filter(x=>x.id!==c.id))} style={{color:'#f87171',fontWeight:700,marginLeft:'0.5rem',fontSize:'1rem',lineHeight:1,border:'none',background:'none',cursor:'pointer'}}>×</button></div>;})}</div>}
+                                                    {constraints.some(c=>c.type==='front')&&<div className="space-y-1"><p className="text-xs font-semibold uppercase tracking-wider px-1" style={{color:'#5E5A55'}}><span className="rule-head"><IFront size={12}/> Front</span></p>{constraints.filter(c=>c.type==='front').map(c=><div key={c.id} className="chip"><strong>{c.student1}</strong><button onClick={()=>setCons(constraints.filter(x=>x.id!==c.id))} style={{color:'#D9705F',fontWeight:700,marginLeft:'0.5rem',fontSize:'1rem',lineHeight:1,border:'none',background:'none',cursor:'pointer'}}>×</button></div>)}</div>}
+                                                    {constraints.some(c=>c.type==='separate')&&<div className="space-y-1"><p className="text-xs font-semibold uppercase tracking-wider px-1" style={{color:'#5E5A55'}}><span className="rule-head"><IApart size={12}/> Separated</span></p>{constraints.filter(c=>c.type==='separate').map(c=><div key={c.id} className="chip"><span><strong>{c.student1}</strong><span style={{color:'#67635E',margin:'0 0.25rem'}}>+</span><strong>{c.student2}</strong></span><button onClick={()=>setCons(constraints.filter(x=>x.id!==c.id))} style={{color:'#D9705F',fontWeight:700,marginLeft:'0.5rem',fontSize:'1rem',lineHeight:1,border:'none',background:'none',cursor:'pointer'}}>×</button></div>)}</div>}
+                                                    {constraints.some(c=>c.type==='fixed')&&<div className="space-y-1"><p className="text-xs font-semibold uppercase tracking-wider px-1" style={{color:'#5E5A55'}}><span className="rule-head"><IPin size={12}/> Fixed seat</span></p>{constraints.filter(c=>c.type==='fixed').map(c=>{const[r,cc]=(c.seat||'').split('-').map(Number);return <div key={c.id} className="chip"><span><strong>{c.student1}</strong><span style={{color:'#67635E',margin:'0 0.25rem'}}>→</span>{isNaN(r)?'—':`Row ${r+1}, Seat ${cc+1}`}</span><button onClick={()=>setCons(constraints.filter(x=>x.id!==c.id))} style={{color:'#D9705F',fontWeight:700,marginLeft:'0.5rem',fontSize:'1rem',lineHeight:1,border:'none',background:'none',cursor:'pointer'}}>×</button></div>;})}</div>}
                                                 </>
                                             )}
                                         </div>
@@ -1396,7 +1396,7 @@
                                         {groupBy==='count'
                                             ?<Stepper value={groupCount} min={2} max={Math.max(2,students.length)} onChange={v=>{setGroupCount(v);setGroups(null);}}/>
                                             :<Stepper value={groupSize} min={2} max={Math.max(2,students.length)} onChange={v=>{setGroupSize(v);setGroups(null);}}/>}
-                                        <p style={{fontSize:'0.68rem',color:'#475569',marginTop:'0.4rem'}}>
+                                        <p style={{fontSize:'0.68rem',color:'#5E5A55',marginTop:'0.4rem'}}>
                                             {students.length<1?'Add students first.':groupBy==='count'
                                                 ?`${students.length} students → about ${Math.ceil(students.length/Math.max(2,Math.min(groupCount,students.length)))} per group`
                                                 :`${students.length} students → ${Math.max(1,Math.ceil(students.length/Math.max(1,groupSize)))} group${Math.ceil(students.length/Math.max(1,groupSize))!==1?'s':''}`}
@@ -1438,9 +1438,9 @@
                                     {(groupRules.length>0||inheritedApart.length>0)&&(
                                         <div className="space-y-2">
                                             <label className="field-label mb-0">Active</label>
-                                            {groupRules.some(r=>r.type==='together')&&<div className="space-y-1"><p className="text-xs font-semibold uppercase tracking-wider px-1" style={{color:'#475569'}}><span className="rule-head"><ITogether size={12}/> Same group</span></p>{groupRules.filter(r=>r.type==='together').map(r=><div key={r.id} className="chip"><span><strong>{r.student1}</strong><span style={{color:'#64748b',margin:'0 0.25rem'}}>+</span><strong>{r.student2}</strong></span><button onClick={()=>{setGroupRules(groupRules.filter(x=>x.id!==r.id));setGroups(null);}} style={{color:'#f87171',fontWeight:700,marginLeft:'0.5rem',fontSize:'1rem',lineHeight:1,border:'none',background:'none',cursor:'pointer'}}>×</button></div>)}</div>}
-                                            {groupRules.some(r=>r.type==='apart')&&<div className="space-y-1"><p className="text-xs font-semibold uppercase tracking-wider px-1" style={{color:'#475569'}}><span className="rule-head"><IApart size={12}/> Keep apart</span></p>{groupRules.filter(r=>r.type==='apart').map(r=><div key={r.id} className="chip"><span><strong>{r.student1}</strong><span style={{color:'#64748b',margin:'0 0.25rem'}}>/</span><strong>{r.student2}</strong></span><button onClick={()=>{setGroupRules(groupRules.filter(x=>x.id!==r.id));setGroups(null);}} style={{color:'#f87171',fontWeight:700,marginLeft:'0.5rem',fontSize:'1rem',lineHeight:1,border:'none',background:'none',cursor:'pointer'}}>×</button></div>)}</div>}
-                                            {inheritedApart.length>0&&<div className="space-y-1"><p className="text-xs font-semibold uppercase tracking-wider px-1" style={{color:'#475569'}}><span className="rule-head"><IApart size={12}/> Keep apart · from Seating</span></p>{inheritedApart.map(c=><div key={`inh-${c.id}`} className="chip inherited" title="Set on the Seating Rules tab"><span><strong>{c.student1}</strong><span style={{color:'#64748b',margin:'0 0.25rem'}}>/</span><strong>{c.student2}</strong></span><span style={{fontSize:'0.62rem',color:'#64748b',marginLeft:'0.5rem'}}>inherited</span></div>)}<p style={{fontSize:'0.62rem',color:'#475569',padding:'0 0.25rem'}}>Edit these on the Seating → Rules tab.</p></div>}
+                                            {groupRules.some(r=>r.type==='together')&&<div className="space-y-1"><p className="text-xs font-semibold uppercase tracking-wider px-1" style={{color:'#5E5A55'}}><span className="rule-head"><ITogether size={12}/> Same group</span></p>{groupRules.filter(r=>r.type==='together').map(r=><div key={r.id} className="chip"><span><strong>{r.student1}</strong><span style={{color:'#67635E',margin:'0 0.25rem'}}>+</span><strong>{r.student2}</strong></span><button onClick={()=>{setGroupRules(groupRules.filter(x=>x.id!==r.id));setGroups(null);}} style={{color:'#D9705F',fontWeight:700,marginLeft:'0.5rem',fontSize:'1rem',lineHeight:1,border:'none',background:'none',cursor:'pointer'}}>×</button></div>)}</div>}
+                                            {groupRules.some(r=>r.type==='apart')&&<div className="space-y-1"><p className="text-xs font-semibold uppercase tracking-wider px-1" style={{color:'#5E5A55'}}><span className="rule-head"><IApart size={12}/> Keep apart</span></p>{groupRules.filter(r=>r.type==='apart').map(r=><div key={r.id} className="chip"><span><strong>{r.student1}</strong><span style={{color:'#67635E',margin:'0 0.25rem'}}>/</span><strong>{r.student2}</strong></span><button onClick={()=>{setGroupRules(groupRules.filter(x=>x.id!==r.id));setGroups(null);}} style={{color:'#D9705F',fontWeight:700,marginLeft:'0.5rem',fontSize:'1rem',lineHeight:1,border:'none',background:'none',cursor:'pointer'}}>×</button></div>)}</div>}
+                                            {inheritedApart.length>0&&<div className="space-y-1"><p className="text-xs font-semibold uppercase tracking-wider px-1" style={{color:'#5E5A55'}}><span className="rule-head"><IApart size={12}/> Keep apart · from Seating</span></p>{inheritedApart.map(c=><div key={`inh-${c.id}`} className="chip inherited" title="Set on the Seating Rules tab"><span><strong>{c.student1}</strong><span style={{color:'#67635E',margin:'0 0.25rem'}}>/</span><strong>{c.student2}</strong></span><span style={{fontSize:'0.62rem',color:'#67635E',marginLeft:'0.5rem'}}>inherited</span></div>)}<p style={{fontSize:'0.62rem',color:'#5E5A55',padding:'0 0.25rem'}}>Edit these on the Seating → Rules tab.</p></div>}
                                         </div>
                                     )}
                                 </div>
@@ -1452,7 +1452,7 @@
                                 <div className="import-warning">
                                     <div className="flex justify-between items-start mb-1">
                                         <strong>{importWarn[0]}</strong>
-                                        <button onClick={()=>setImportWarn([])} style={{color:'#92400e',background:'none',border:'none',cursor:'pointer',fontWeight:700,fontSize:'1rem'}}>×</button>
+                                        <button onClick={()=>setImportWarn([])} style={{color:'#8E3B26',background:'none',border:'none',cursor:'pointer',fontWeight:700,fontSize:'1rem'}}>×</button>
                                     </div>
                                     {importWarn.length>1&&<ul style={{listStyle:'disc',marginLeft:'1rem'}}>{importWarn.slice(1).map((w,i)=><li key={i}>{w}</li>)}</ul>}
                                 </div>
@@ -1527,7 +1527,7 @@
                                     </div>
                                     {pickNote&&<p className="pick-note">{pickNote}</p>}
                                     {poolEmpty&&pickShown.length>0&&!flicker&&(
-                                        <p className="pick-note" style={{color:'#166534'}}>Everyone has now had a turn. <button className="pick-restart" style={{marginLeft:'0.5rem'}} onClick={restartPick}>Start again</button></p>
+                                        <p className="pick-note" style={{color:'#3F6152'}}>Everyone has now had a turn. <button className="pick-restart" style={{marginLeft:'0.5rem'}} onClick={restartPick}>Start again</button></p>
                                     )}
 
                                     {(pk.picked.length>0||awaySet.size>0)&&(
@@ -1575,13 +1575,13 @@
                                                             <span className="group-count">{g.length}</span>
                                                         </div>
                                                         <div className="group-members">
-                                                            {g.length?g.map((n,j)=><div key={j} className="group-member" draggable onDragStart={e=>onGroupDragStart(e,n,i)} title="Drag to another group">{n}</div>):<div className="group-member" style={{color:'#94a3b8',fontStyle:'italic',cursor:'default'}}>—</div>}
+                                                            {g.length?g.map((n,j)=><div key={j} className="group-member" draggable onDragStart={e=>onGroupDragStart(e,n,i)} title="Drag to another group">{n}</div>):<div className="group-member" style={{color:'#8F8983',fontStyle:'italic',cursor:'default'}}>—</div>}
                                                         </div>
                                                     </div>
                                                 );})}
                                             </div>
-                                            <div className="no-print status-line" style={{textAlign:'center',marginTop:'1rem',fontSize:'0.78rem',color:'#64748b'}}>
-                                                {groups.length} group{groups.length!==1?'s':''} · {students.length} students{groupsDate&&<> · <span style={{color:'#334155',fontWeight:600}}>Grouped {fmtDate(groupsDate)}</span></>} · Drag a name to move it
+                                            <div className="no-print status-line" style={{textAlign:'center',marginTop:'1rem',fontSize:'0.78rem',color:'#67635E'}}>
+                                                {groups.length} group{groups.length!==1?'s':''} · {students.length} students{groupsDate&&<> · <span style={{color:'#494743',fontWeight:600}}>Grouped {fmtDate(groupsDate)}</span></>} · Drag a name to move it
                                             </div>
                                         </>
                                     ) : (
@@ -1633,9 +1633,9 @@
                                         );
                                     })}
                                 </div>
-                                <div className="no-print status-line" style={{textAlign:'center',marginTop:'1rem',fontSize:'0.78rem',color:'#64748b'}}>
+                                <div className="no-print status-line" style={{textAlign:'center',marginTop:'1rem',fontSize:'0.78rem',color:'#67635E'}}>
                                     {editing&&`${seats.size} of ${rows*cols} seats selected`}
-                                    {!editing&&hasPlan&&<>{plan.size} student{plan.size!==1?'s':''} placed{planDate&&<> · <span style={{color:'#334155',fontWeight:600}}>Seating set {fmtDate(planDate)}</span></>} · Drag names to swap</>}
+                                    {!editing&&hasPlan&&<>{plan.size} student{plan.size!==1?'s':''} placed{planDate&&<> · <span style={{color:'#494743',fontWeight:600}}>Seating set {fmtDate(planDate)}</span></>} · Drag names to swap</>}
                                     {!editing&&!hasPlan&&isReady&&'Ready — press Generate'}
                                 </div>
                             </div>
